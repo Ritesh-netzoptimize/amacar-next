@@ -1,3 +1,5 @@
+'use client'
+
 import { toast } from "react-hot-toast";
 import React, { useMemo, useState, useEffect } from "react";
 import { motion } from "framer-motion";

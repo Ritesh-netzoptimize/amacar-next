@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useMemo, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
@@ -9,12 +11,12 @@ import {
   Fuel,
   ChevronLeft,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import { useSelector, useDispatch } from "react-redux";
 import { fetchVehicleDetails, setVehicleDetails } from "../redux/slices/carDetailsAndQuestionsSlice";
 
 export default function AuctionPage() {
-  const navigate = useNavigate();
+  const router = useRouter();
   const dispatch = useDispatch();
   const { vehicleDetails, loading, error, stateVin, stateZip } = useSelector((state) => state.carDetailsAndQuestions);
 
@@ -186,7 +188,7 @@ useEffect(() => {
               vehicle_data: [{ ...vehicleDetails, ...values }],
             })
           );
-      navigate("/condition-assessment", { state: { vehicleDetails: values } });
+      router.push("/condition-assessment");
     }
   }
 
@@ -530,7 +532,7 @@ useEffect(() => {
                 <div className="flex flex-col-reverse items-stretch justify-between gap-3 pt-2 sm:flex-row sm:items-center">
                   <button
                     type="button"
-                    onClick={() => (step === 0 ? navigate(-1) : setStep(step - 1))}
+                    onClick={() => (step === 0 ? router.back() : setStep(step - 1))}
                     className="cursor-pointer inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 shadow-sm transition hover:scale-[1.01]"
                   >
                     <ChevronLeft className="h-4 w-4" /> {step === 0 ? "Back" : "Previous"}

@@ -9,7 +9,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import {
   InputOTP,
   InputOTPGroup,
@@ -37,7 +37,7 @@ export default function LoginModal({
   const [isForgotPasswordMode, setIsForgotPasswordMode] = useState(false);
   const [resetToken, setResetToken] = useState(null); // State for resetToken
 
-  const navigate = useNavigate();
+  const router = useRouter();
   const isCloseDisabled = phase === "loading" || phase === "verify-otp";
   function validate() {
     const newErrors = { email: "", firstName: "", lastName: "", phone: "", password: "", confirmPassword: "", otp: "", newPassword: "" };

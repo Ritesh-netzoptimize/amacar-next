@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Loader2, CheckCircle2, Car, ShieldCheck, FileSearch, LineChart, Hash, MapPin, Circle, Sparkles, X } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import {
   Dialog,
   DialogContent,
@@ -18,7 +18,7 @@ export default function Modal({
   title = "Get your instant offer",
   description = "Enter your car details to start the auction",
 }) {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   // UI state
   const [vin, setVin] = useState("");
@@ -80,7 +80,7 @@ export default function Modal({
     if (fetchVehicleDetails.fulfilled.match(resultAction)) {
       setStepIndex(steps.length); // complete the bar
       // setPhase("success");
-      navigate("/auction-page");
+      router.push("/auction-page");
     } else {
       setPhase("error");
     }

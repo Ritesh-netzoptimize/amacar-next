@@ -1,7 +1,9 @@
+'use client'
+
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronRight, ChevronLeft, X, AlertCircle, Rocket } from 'lucide-react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { useSelector, useDispatch } from 'react-redux';
 import { uploadVehicleImage, deleteVehicleImage, addUploadedImage, removeUploadedImage, clearImageUploadError, clearImageDeleteError, startAuction, clearAuctionStartError } from '@/redux/slices/carDetailsAndQuestionsSlice';
 import toast from 'react-hot-toast';
@@ -15,7 +17,7 @@ import {
 import { CheckCircle, FileText, Shield, Clock, Loader2 } from 'lucide-react';
 
 export default function VehiclePhotos() {
-  const navigate = useNavigate();
+  const router = useRouter();
   const dispatch = useDispatch();
   const questions = useSelector((state) => state?.carDetailsAndQuestions?.questions);
   const { uploadedImages, imageUploadStatus, imageUploadError, imageDeleteStatus, imageDeleteError, auctionStartStatus, auctionStartError, auctionData } = useSelector((state) => state?.carDetailsAndQuestions);
@@ -23,7 +25,6 @@ export default function VehiclePhotos() {
   // Mock data and handlers for standalone usage
   const data = { photos: [] };
   const productId = useSelector((state) => state?.carDetailsAndQuestions?.productId);
-  const location = useLocation();
   const onChange = (newData) => {
     // console.log('Photos updated:', newData);
   };
@@ -45,7 +46,7 @@ export default function VehiclePhotos() {
       
       // Navigate to review page after a short delay
       setTimeout(() => {
-        navigate('/dashboard');
+        router.push('/dashboard');
       }, 1000);
       
     } catch (error) {
@@ -73,7 +74,7 @@ export default function VehiclePhotos() {
     setShowTermsModal(false);
   };
   const onPrev = () => {
-    navigate('/auction-page');
+    router.push('/auction-page');
   };
 
   useEffect(() => {

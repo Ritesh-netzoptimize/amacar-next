@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { 
@@ -11,12 +13,12 @@ import {
   Sparkles,
   Camera
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { useSelector } from 'react-redux';
 import AuctionSelectionModal from '@/components/ui/auction-selection-modal';
 
 export default function ReviewPage() {
-  const navigate = useNavigate();
+  const router = useRouter();
   const [showAuctionModal, setShowAuctionModal] = useState(false);
   
   // Get data from Redux state
@@ -30,13 +32,13 @@ export default function ReviewPage() {
   // Redirect if no data available
   useEffect(() => {
     if (!hasVehicleData) {
-      navigate('/condition-assessment');
+      router.push('/condition-assessment');
     }
   }, [hasVehicleData, navigate]);
 
   const handleLaunchAuction = () => {
     // setShowAuctionModal(true);
-    navigate('/local-auction');
+    router.push('/local-auction');
   };
 
   const handleAuctionModalClose = () => {

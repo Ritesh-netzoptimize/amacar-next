@@ -1,9 +1,11 @@
+'use client'
+
 import { useContext, useState } from 'react'
 import './header.css'
 import LoginModal from '@/components/ui/LoginModal'
 import { logout, setLoginRedirect } from '@/redux/slices/userSlice'
 import { useDispatch, useSelector } from 'react-redux'
-import { useNavigate } from 'react-router-dom'
+import { useRouter } from 'next/navigation'
 import LogoutModal from '@/components/ui/LogoutModal'
 import { persistor } from '@/redux/store'
 // import { AuthContext } from '@/contexts/AuthContext'
@@ -14,7 +16,7 @@ export default function Header() {
     const [logoutModalOpen, setLogoutModalOpen] = useState(false);
     const { user } = useSelector((state) => state.user);
     const dispatch = useDispatch();
-    const navigate = useNavigate();
+    const router = useRouter();
   
     const handleLoginClick = (e) => {
       e.preventDefault();
@@ -31,7 +33,7 @@ export default function Header() {
     const handleConfirmLogout = async () => {
         // await persistor.purge();
         await dispatch(logout());   
-        navigate('/');
+        router.push('/');
     };
   
     const handleForgotPassword = () => {
@@ -50,7 +52,7 @@ export default function Header() {
               {/* left: logo area */}
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 180 }}>
                 <a href="/" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
-                  <img className="logo" src="src/assets/original_logo.jpg" alt="Logo" />
+                  <img className="logo" src="/original_logo.jpg" alt="Logo" />
                 </a>
               </div>
   

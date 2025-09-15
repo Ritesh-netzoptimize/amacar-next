@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux';
-import { Navigate } from 'react-router-dom';
+import { redirect } from 'next/navigation';
 
 function PrivateRoute({ children, requiredRole }) {
   const { user, loading } = useSelector((state) => state.user);
@@ -11,11 +11,11 @@ function PrivateRoute({ children, requiredRole }) {
   }
 
   if (!user || isExpired) {
-    return <Navigate to="/unauthorized" replace />;
+    redirect("/unauthorized");
   }
 
   if (requiredRole && user.role !== requiredRole) {
-    return <Navigate to="/unauthorized" replace />;
+    redirect("/unauthorized");
   }
 
   return children;

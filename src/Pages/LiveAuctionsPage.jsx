@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Car, Clock, Users, DollarSign, Eye, MoreVertical, Play, Pause } from 'lucide-react';

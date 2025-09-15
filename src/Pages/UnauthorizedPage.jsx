@@ -1,13 +1,16 @@
+'use client'
+
 // Pages/UnauthorizedPage.jsx
 import React from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { AlertTriangle, ArrowLeft, Home } from 'lucide-react';
 
 const UnauthorizedPage = () => {
-  const location = useLocation();
-  const navigate = useNavigate();
+  const router = useRouter();
   
-  const { requiredRole, userRole } = location.state || {};
+  // Note: In Next.js, we can't access location.state directly
+  // You may need to pass this data through props or URL params
+  const { requiredRole, userRole } = {};
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4">
@@ -52,7 +55,7 @@ const UnauthorizedPage = () => {
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row gap-3">
             <button
-              onClick={() => navigate(-1)}
+              onClick={() => router.back()}
               className="flex items-center justify-center gap-2 px-4 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -60,7 +63,7 @@ const UnauthorizedPage = () => {
             </button>
             
             <button
-              onClick={() => navigate('/')}
+              onClick={() => router.push('/')}
               className="flex items-center justify-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors"
             >
               <Home className="h-4 w-4" />

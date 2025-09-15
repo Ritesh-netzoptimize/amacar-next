@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, MapPin, Phone, Video, ChevronLeft, ChevronRight } from 'lucide-react';

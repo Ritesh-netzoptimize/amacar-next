@@ -1,25 +1,36 @@
 import { configureStore } from '@reduxjs/toolkit';
+import { createWrapper } from 'next-redux-wrapper';
 import userReducer from './slices/userSlice';
 import carDetailsAndQuestionsReducer from './slices/carDetailsAndQuestionsSlice';
-import persistReducer from 'redux-persist/es/persistReducer';
+import { persistReducer, persistStore, FLUSH, PAUSE, PERSIST, PURGE, REGISTER, REHYDRATE } from 'redux-persist';
 import { carPersistConfig, userPersistConfig } from './persistConfig';
-import persistStore from 'redux-persist/es/persistStore';
-import { FLUSH, PAUSE, PERSIST, PURGE, REGISTER, REHYDRATE } from 'redux-persist';
 
-export const store = configureStore({
-  reducer: {
-    user: persistReducer(userPersistConfig, userReducer),
-    carDetailsAndQuestions: persistReducer(carPersistConfig, carDetailsAndQuestionsReducer),
-  },
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({
-      serializableCheck: {
-        // Ignore redux-persist action types (they use non-serializable payloads)
-        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
-      },
-    }),
-  devTools: true,
+const makeStore = () => {
+  const store = configureStore({
+    reducer: {
+      user: persistReducer(userPersistConfig, userReducer),
+      carDetailsAndQuestions: persistReducer(carPersistConfig, carDetailsAndQuestionsReducer),
+    },
+    middleware: (getDefaultMiddleware) =>
+      getDefaultMiddleware({
+        serializableCheck: {
+          ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+        },
+      }),
+    devTools: process.env.NODE_ENV !== 'production',
+  });
+
+  if (typeof window !== 'undefined') {
+    store.__persistor = persistStore(store); // client-side only
+  }
+
+  return store;
+};
+
+export const wrapper = createWrapper(makeStore, {
+  debug: process.env.NODE_ENV !== 'production',
 });
 
-export const persistor = persistStore(store);
+export const store = makeStore();
+export const persistor = typeof window !== 'undefined' ? persistStore(store) : null;
 export default store;

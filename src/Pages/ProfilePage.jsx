@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { User, Mail, Phone, MapPin, Camera, Save, Edit3, Check, X } from 'lucide-react';

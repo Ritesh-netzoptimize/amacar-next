@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Car, Clock, DollarSign, Users, CheckCircle, X, Eye, AlertCircle } from 'lucide-react';

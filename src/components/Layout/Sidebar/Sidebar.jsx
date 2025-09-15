@@ -1,6 +1,9 @@
+'use client'
+
 import { useContext, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { 
   Car, 
   Clock, 
@@ -23,10 +26,10 @@ import { persistor } from '@/redux/store';
 // import { AuthContext } from '@/contexts/AuthContext';
 
 const Sidebar = ({ isCollapsed, onToggle }) => {
-  const location = useLocation();
+  const pathname = usePathname();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const dispatch = useDispatch();
-  const navigate = useNavigate();
+  const router = useRouter();
   // const { logout } = useContext(AuthContext);
 
   const navigation = [
@@ -52,7 +55,7 @@ const Sidebar = ({ isCollapsed, onToggle }) => {
         // logout(); // Call the logout function from AuthContext
         // await persistor.purge();
         dispatch(logout());
-        navigate('/');
+        router.push('/');
       },
     }
   ];
@@ -91,7 +94,7 @@ const Sidebar = ({ isCollapsed, onToggle }) => {
 
           {/* Top Section: Logo */}
           <div className="flex items-center px-4 py-6 border-b border-neutral-200">
-            <Link to="/" className="flex items-center mr-8">
+            <Link href="/" className="flex items-center mr-8">
               {isCollapsed ? (
                 <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
                   <Car className="w-5 h-5 text-primary-600" />
@@ -106,7 +109,7 @@ const Sidebar = ({ isCollapsed, onToggle }) => {
                   >
                     <img 
                       className="h-8 w-auto max-w-[120px]" 
-                      src="src/assets/original_logo.jpg" 
+                      src="/original_logo.jpg" 
                       alt="Amacar Logo" 
                     />
                   </motion.div>
@@ -119,7 +122,7 @@ const Sidebar = ({ isCollapsed, onToggle }) => {
           <nav className="flex-1 p-2 space-y-1 mt-2">
             {navigation.map((item) => {
               const Icon = item.icon;
-              const isActive = location.pathname === item.href;
+              const isActive = pathname === item.href;
               
               return (
                 <div key={item.name}>
@@ -149,7 +152,7 @@ const Sidebar = ({ isCollapsed, onToggle }) => {
                     </button>
                   ) : (
                     <Link
-                      to={item.href}
+                      href={item.href}
                       className={`group flex items-center space-x-2 px-3 py-2 rounded-lg transition-all duration-200 ${
                         isActive
                           ? 'bg-primary-100 text-primary-700 font-semibold'
@@ -211,7 +214,7 @@ const Sidebar = ({ isCollapsed, onToggle }) => {
               return (
                 <Link
                   key={item.name}
-                  to={item.href}
+                  href={item.href}
                   className={`group flex items-center space-x-2 px-3 py-2 rounded-lg transition-all duration-200 ${
                     isActive
                       ? "bg-primary-100 text-primary-700 font-semibold"

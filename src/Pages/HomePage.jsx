@@ -1,3 +1,5 @@
+'use client'
+
 import Hero from '@/components/Home/Hero/Hero.jsx'
 import SectionHeader from '@/components/Home/SectionHeader/SectionHeader.jsx'
 import HowItWorks from '@/components/Home/HowItWorks/HowItWorks.jsx'

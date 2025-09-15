@@ -3,12 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Loader2, CheckCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Confetti from 'react-confetti'; // Optional: for celebratory effect
-import {useNavigate} from 'react-router-dom';
+import {useRouter} from 'next/navigation';
 
 const LaunchModal = ({ isOpen, onClose, onLaunch, setModalOpen, setIsLaunching }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [windowSize, setWindowSize] = useState({ width: 0, height: 0 });
-  const navigate = useNavigate();
+  const router = useRouter();
 
   // Simulate launch process (replace with actual launch logic)
   useEffect(() => {
@@ -22,7 +22,7 @@ const LaunchModal = ({ isOpen, onClose, onLaunch, setModalOpen, setIsLaunching }
       const timer2 = setTimeout(() => {
         setModalOpen(false);
         setIsLaunching(false);
-        navigate('/dashboard')
+        router.push('/dashboard')
       }, 4000)
       return () => {
         clearTimeout(timer);

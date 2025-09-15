@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import api from '../../lib/api'; // Assuming api.js is in src/
-import { useNavigate } from 'react-router-dom'; // Note: useNavigate cannot be used directly in slice, handled in components
+// Note: Navigation is handled in components using useRouter from next/navigation
 
 // Async thunks for auth actions
 export const loginUser = createAsyncThunk(

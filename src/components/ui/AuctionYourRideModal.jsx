@@ -20,7 +20,7 @@ import {
   resetModalState,
   setStateVin
 } from "@/redux/slices/carDetailsAndQuestionsSlice"
-import { useNavigate } from "react-router-dom"
+import { useRouter } from "next/navigation"
 
 export default function AuctionModal({
   isOpen,
@@ -45,7 +45,7 @@ export default function AuctionModal({
     vin: "", firstName: "", lastName: "", email: "", phone: "",
     password: "", confirmPassword: "", zipCode: "",
   })
-  const navigate = useNavigate();
+  const router = useRouter();
   const dispatch = useDispatch();
   
   // Redux state
@@ -190,7 +190,7 @@ export default function AuctionModal({
         dispatch(setStateVin(vin))
         // Navigate after a short delay to show success message
         setTimeout(() => {
-          navigate('/auction-page');
+          router.push('/auction-page');
         }, 1500);
 
       } else {

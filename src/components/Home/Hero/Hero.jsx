@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import AuctionModal from "@/components/ui/AuctionYourRideModal"
-import { Link } from "react-router-dom"
+import Link from "next/link"
 import { useSelector } from "react-redux"
 import LoginModal from "@/components/ui/LoginModal"
 // import { AuthContext } from "@/contexts/AuthContext"
@@ -88,7 +88,7 @@ export default function Hero() {
             className="cursor-pointer btn-purple"
           >
             Auction Your Ride
-          </button  > : <Link to={'/dashboard'} className="cursor-pointer btn-purple">Dashboard</Link>
+          </button  > : <Link href={'/dashboard'} className="cursor-pointer btn-purple">Dashboard</Link>
           }
         </motion.div>
       </motion.div>

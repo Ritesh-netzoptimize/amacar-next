@@ -70,14 +70,14 @@
 // src/provider/AuthProvider.jsx
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import { loadUser, logout, clearLoginRedirect } from "@/redux/slices/userSlice";
 import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 
 export function AuthProvider({ children }) {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
+  const router = useRouter();
   const { user, loading, loginRedirect } = useSelector((state) => state.user);
 
   // Load user on mount
@@ -96,16 +96,16 @@ export function AuthProvider({ children }) {
         if (remainingTime > 0) {
           const timer = setTimeout(() => {
             dispatch(logout());
-            navigate("/");
+            router.push("/");
           }, remainingTime);
           return () => clearTimeout(timer);
         } else {
           dispatch(logout());
-          navigate("/");
+          router.push("/");
         }
       }
     }
-  }, [user, dispatch, navigate]);
+  }, [user, dispatch, router]);
 
   // Handle redirect after login
   useEffect(() => {
@@ -115,12 +115,12 @@ export function AuthProvider({ children }) {
         dispatch(clearLoginRedirect());
       } else if (loginRedirect) {
         // Redirect to requested path (e.g. /dashboard from header)
-        navigate(loginRedirect, { replace: true });
+        router.push(loginRedirect);
         dispatch(clearLoginRedirect());
       }
       // Removed default dashboard redirect - user stays on current page
     }
-  }, [user, loginRedirect, dispatch, navigate]);
+  }, [user, loginRedirect, dispatch, router]);
 
   if (loading) {
     return (

@@ -9,13 +9,13 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog"
 import toast from "react-hot-toast"
-import { useNavigate } from "react-router-dom"
+import { useRouter } from "next/navigation"
 import { useDispatch, useSelector } from "react-redux"
 import { getInstantCashOffer } from "@/redux/slices/carDetailsAndQuestionsSlice"
 
 export default function AuctionSelectionModal({ isOpen, onClose }) {
   const dispatch = useDispatch()
-  const navigate = useNavigate()
+  const router = useRouter()
   const { questions, vehicleDetails, stateZip, stateVin, location } = useSelector((state) => state.carDetailsAndQuestions)
   const userState = useSelector((state) => state.user.user)
   
@@ -124,7 +124,7 @@ export default function AuctionSelectionModal({ isOpen, onClose }) {
       
       setTimeout(() => {
         onClose(false);
-        navigate("/review");
+        router.push("/review");
       }, 1000);
 
     } catch (error) {
